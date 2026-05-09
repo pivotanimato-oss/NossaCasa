@@ -1,0 +1,62 @@
+{
+  "name": "Lista Casa — Will & Anna",
+  "short_name": "Nossa Casa",
+  "description": "App para gerenciar lista de compras e tarefas da casa",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#a87228",
+  "background_color": "#faf9f7",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/screenshot-1.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "categories": ["productivity", "shopping"],
+  "shortcuts": [
+    {
+      "name": "Compras",
+      "short_name": "Compras",
+      "description": "Ir direto para a lista de compras",
+      "url": "/?tab=compras",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Afazeres",
+      "short_name": "Afazeres",
+      "description": "Ver lista de tarefas",
+      "url": "/?tab=todo",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
