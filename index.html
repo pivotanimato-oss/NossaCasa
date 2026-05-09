@@ -634,10 +634,10 @@
   /* ITEM ROW */
   .item {
     display: grid;
-    grid-template-columns: 32px 1fr auto auto auto auto auto;
+    grid-template-columns: 36px 1fr auto auto auto;
     align-items: center;
-    gap: 14px;
-    padding: 20px 18px;
+    gap: 12px;
+    padding: 16px 14px;
     border-radius: 14px;
     border: none;
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
@@ -678,14 +678,16 @@
   /* CHECKBOX PAID */
   .check-paid {
     appearance: none;
-    width: 28px;
-    height: 28px;
-    border: 1.5px solid var(--border);
-    border-radius: 6px;
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
     position: relative;
     flex-shrink: 0;
+    justify-self: center;
+    align-self: center;
   }
 
   .check-paid:checked {
@@ -696,11 +698,13 @@
   .check-paid:checked::after {
     content: '✓';
     position: absolute;
-    top: -1px;
-    left: 2px;
-    font-size: 11px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
     color: white;
     font-weight: bold;
+    line-height: 1;
   }
 
   .check-paid:hover {
@@ -718,7 +722,7 @@
 
   .item-brand {
     font-family: 'Inter', sans-serif;
-    font-size: 1.05rem;
+    font-size: 0.82rem;
     font-weight: 400;
     color: var(--text3);
     display: block;
@@ -868,7 +872,7 @@
   }
   .casa-shop-item-brand {
     font-family: 'Inter', sans-serif;
-    font-size: 1.05rem;
+    font-size: 0.82rem;
     color: var(--text3);
     margin-top: 4px;
   }
@@ -972,6 +976,49 @@
 
   .item.skipped-item .badge-skip { display: block; }
   .item.skipped-item .item-price { display: none; }
+
+  /* CASA ITEM SWIPE WRAP */
+  .casa-item-swipe-wrap {
+    position: relative;
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+
+  .casa-swipe-skip-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, background 0.18s ease;
+    z-index: 0;
+    background: rgba(184,50,40,0.85);
+  }
+  .casa-swipe-skip-bg .skip-hint {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .casa-item-swipe-wrap.swipe-active .casa-swipe-skip-bg { opacity: 1; }
+  .casa-item-swipe-wrap.swipe-unskip .casa-swipe-skip-bg {
+    opacity: 1;
+    background: rgba(58,125,84,0.85);
+  }
+
+  .item {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0;
+    will-change: transform;
+    touch-action: pan-y;
+    user-select: none;
+  }
 
   /* STORE TAG no item */
   .store-tag {
@@ -3361,6 +3408,83 @@ let state = {};
 let currentCat = 'all';
 let currentSort = null; // 'asc' | 'desc' | null
 
+// ── CASA ITEM SWIPE TO SKIP ──────────────────────────────────────
+function attachCasaSwipe(el, id) {
+  const THRESHOLD = 72; // px to trigger skip
+  let startX = 0, startY = 0, curX = 0, dragging = false, locked = false;
+
+  function onStart(e) {
+    const pt = e.touches ? e.touches[0] : e;
+    startX = pt.clientX;
+    startY = pt.clientY;
+    curX = 0;
+    dragging = false;
+    locked = false;
+  }
+
+  function onMove(e) {
+    const pt = e.touches ? e.touches[0] : e;
+    const dx = pt.clientX - startX;
+    const dy = pt.clientY - startY;
+
+    if (!locked) {
+      if (Math.abs(dy) > Math.abs(dx) + 6) { locked = true; return; } // vertical scroll
+      if (Math.abs(dx) > 8) { dragging = true; locked = true; }
+    }
+    if (!dragging) return;
+
+    e.preventDefault();
+    curX = dx;
+    el.style.transform = `translateX(${curX}px)`;
+    el.style.transition = 'none';
+
+    const wrap = el.parentElement;
+    const bg = wrap.querySelector('.casa-swipe-skip-bg');
+    const isSkipped = state[id]?.skipped;
+    const abs = Math.abs(curX);
+    const ratio = Math.min(abs / THRESHOLD, 1);
+
+    wrap.classList.remove('swipe-active','swipe-unskip');
+    if (abs > 10) {
+      if (isSkipped) {
+        wrap.classList.add('swipe-unskip');
+        bg.querySelector('.skip-hint:first-child').textContent = '← restaurar';
+        bg.querySelector('.skip-hint:last-child').textContent  = 'restaurar →';
+      } else {
+        wrap.classList.add('swipe-active');
+        bg.querySelector('.skip-hint:first-child').textContent = '← excluir';
+        bg.querySelector('.skip-hint:last-child').textContent  = 'excluir →';
+      }
+      bg.style.opacity = Math.min(ratio * 1.4, 1);
+    } else {
+      bg.style.opacity = 0;
+    }
+  }
+
+  function onEnd() {
+    if (!dragging) return;
+    const wrap = el.parentElement;
+    const bg = wrap.querySelector('.casa-swipe-skip-bg');
+
+    el.style.transition = 'transform 0.35s cubic-bezier(0.34,1.56,0.64,1)';
+    el.style.transform = 'translateX(0)';
+    wrap.classList.remove('swipe-active','swipe-unskip');
+    bg.style.opacity = 0;
+
+    if (Math.abs(curX) >= THRESHOLD) {
+      toggleSkip(id);
+    }
+    dragging = false;
+  }
+
+  el.addEventListener('touchstart', onStart, { passive: true });
+  el.addEventListener('touchmove',  onMove,  { passive: false });
+  el.addEventListener('touchend',   onEnd,   { passive: true });
+  el.addEventListener('mousedown',  onStart);
+  window.addEventListener('mousemove', (e) => { if (dragging) onMove(e); });
+  window.addEventListener('mouseup',   onEnd);
+}
+
 function buildItems() {
   const cats = ['cozinha','eletro','quarto','banho','limpeza','sala'];
   cats.forEach(cat => {
@@ -3386,9 +3510,18 @@ function buildItems() {
         <span class="item-price ${item.min !== item.max ? 'range' : ''}" id="price_${id}">
           ${item.min === item.max ? '€' + item.min : '~€' + item.price}
         </span>
-        <button class="btn-skip" onclick="toggleSkip('${id}')" title="Excluir do total">−</button>
       `;
-      item._el = row;
+
+      // Wrap in swipe container
+      const swipeWrap = document.createElement('div');
+      swipeWrap.className = 'casa-item-swipe-wrap';
+      swipeWrap.id = `swipe_${id}`;
+      swipeWrap.innerHTML = `<div class="casa-swipe-skip-bg"><span class="skip-hint">← excluir</span><span class="skip-hint">excluir →</span></div>`;
+      swipeWrap.appendChild(row);
+
+      item._el = swipeWrap;
+      item._rowEl = row;
+      attachCasaSwipe(row, id);
     });
   });
 
@@ -3407,7 +3540,7 @@ function renderItems() {
     const catItems = items.filter(i => i.cat === cat);
 
     // Clear existing item rows (keep cat-header)
-    [...catEl.querySelectorAll('.item')].forEach(el => el.remove());
+    [...catEl.querySelectorAll('.casa-item-swipe-wrap')].forEach(el => el.remove());
 
     // Filter
     let visible = catItems.filter(item => {
