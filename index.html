@@ -12,6 +12,9 @@
 <meta name="theme-color" content="#a87228">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Tesseract.js — OCR local no browser, sem API nem servidor -->
+<script src="https://cdn.jsdelivr.net/npm/[email protected]/dist/tesseract.min.js"></script>
+
 <!-- SheetJS — lê XLS, XLSX e HTML-disfarçado-de-XLS dos bancos PT.
      Fallback em cascata: se um CDN falhar (offline/bloqueado), tenta o próximo. -->
 <script>
@@ -974,7 +977,6 @@
     white-space: nowrap;
   }
 
-  .item.skipped-item .badge-skip { display: block; }
   .item.skipped-item .item-price { display: none; }
 
   /* CASA ITEM SWIPE WRAP */
@@ -3067,15 +3069,14 @@ const items = [
       {label:'🔗',title:'IKEA — Panelas',url:'https://www.ikea.com/pt/pt/p/middagsmat-panela-c-tampa-vidro-transparente-aco-inoxidavel-80463713/'},
       {label:'🔗',title:'Espaço Casa',url:'https://espacocasa.com/categoria-produto/cozinha/fogao-e-forno/panelas/'}
     ]},
-  { cat:'cozinha', name:'Frigideiras', brand:'IKEA 365+ / Espaço Casa', price:25, min:15, max:40,
+  { cat:'cozinha', name:'Frigideiras', brand:'Espaço Casa — Dolce Vita', price:20.15, min:15, max:40,
     links:[
       {label:'🔗',title:'IKEA — Artigos para cozinhar',url:'https://www.ikea.com/pt/pt/cat/artigos-para-cozinhar-kt003/'},
       {label:'🔗',title:'Espaço Casa',url:'https://espacocasa.com/'}
     ]},
-  { cat:'cozinha', name:'Conjunto de facas + chaira', brand:'Pollux / El Corte Inglés', price:35, min:25, max:60,
+  { cat:'cozinha', name:'Facas Santioku 18cm + Faca Cozinha Actuel', brand:'Auchan Amadora', price:12.48, min:12.48, max:12.48,
     links:[
-      {label:'🔗',title:'Pollux — Facas',url:'https://www.pollux.pt/pt/cozinha/facas-e-acessorios.html'},
-      {label:'🔗',title:'El Corte Inglés',url:'https://www.elcorteingles.pt/casa-e-decoracao/menage-de-cozinha/'}
+      {label:'🔗',title:'Auchan — Cozinha',url:'https://www.auchan.pt/'}
     ]},
   { cat:'cozinha', name:'Tábua de corte', brand:'IKEA / Espaço Casa', price:12, min:8, max:20,
     links:[
@@ -3090,7 +3091,7 @@ const items = [
     links:[
       {label:'🔗',title:'IKEA — Utensílios',url:'https://www.ikea.com/pt/pt/cat/ikea-365-utensilios-de-cozinha-49550/'}
     ]},
-  { cat:'cozinha', name:'Colheres de pau + espátulas + concha + pegador', brand:'Conjunto utensílios — Espaço Casa', price:4.99, min:4.99, max:4.99,
+  { cat:'cozinha', name:'Colheres de pau + espátulas + concha + pegador', brand:'Artigos de Cozinha — Auchan Amadora', price:4.99, min:4.99, max:4.99,
     links:[
       {label:'🔗',title:'IKEA 365+ utensílios',url:'https://www.ikea.com/pt/pt/cat/ikea-365-utensilios-de-cozinha-49550/'}
     ]},
@@ -3169,7 +3170,7 @@ const items = [
       {label:'🔗',title:'Radio Popular',url:'https://www.radiopopular.pt/categoria/sem-oleo-air-fryer'},
       {label:'🔗',title:'El Corte Inglés',url:'https://www.elcorteingles.pt/electrodomesticos/pequenos-electrodomesticos/cozinhar/fritadeiras-sem-oleo/'}
     ]},
-  { cat:'eletro', name:'Liquidificador', brand:'Moulinex / Tefal', price:40, min:25, max:60,
+  { cat:'eletro', name:'Liquidificador', brand:'Moulinex LM — Worten', price:94.99, min:94.99, max:94.99,
     links:[
       {label:'🔗',title:'Worten — Liquidificadores',url:'https://www.worten.pt/pequenos-eletrodomesticos/preparacao-de-alimentos/liquidificadores-e-processadores/liquidificadores'},
       {label:'🔗',title:'Pollux',url:'https://www.pollux.pt/pt/cozinha/eletrodomesticos/pequeno-almoco.html'}
@@ -3222,12 +3223,12 @@ const items = [
       {label:'🔗',title:'IKEA — DVALA lençol',url:'https://www.ikea.com/pt/pt/p/dvala-lencol-de-baixo-ajustavel-bege-60627744/'},
       {label:'🔗',title:'JYSK — Lençóis',url:'https://jysk.pt/quarto/lencois/lencois-ajustaveis'}
     ]},
-  { cat:'quarto', name:'Capa edredom + fronhas casal', brand:'SOLFIBBLA — IKEA / JYSK', price:25, min:15, max:45,
+  { cat:'quarto', name:'Capa edredom + fronhas casal', brand:'SOLFIBBLA / DVALA — IKEA', price:26.50, min:15, max:45,
     links:[
       {label:'🔗',title:'IKEA — Roupa de cama',url:'https://www.ikea.com/pt/pt/cat/roupa-de-cama-10651/'},
       {label:'🔗',title:'JYSK — Capas edredom',url:'https://jysk.pt/quarto/conjuntos-de-capa-de-edredao'}
     ]},
-  { cat:'quarto', name:'Edredom casal', brand:'JYSK fibra / IKEA', price:35, min:20, max:60,
+  { cat:'quarto', name:'Edredom casal', brand:'SKOGSFRAKEN — IKEA', price:59.99, min:59.99, max:59.99,
     links:[
       {label:'🔗',title:'JYSK — Edredões',url:'https://jysk.pt/quarto/edredoes/enchimento-de-fibra'},
       {label:'🔗',title:'IKEA — Têxteis quarto',url:'https://www.ikea.com/pt/pt/cat/texteis-para-quarto-tl004/'}
@@ -3245,11 +3246,15 @@ const items = [
     links:[
       {label:'🔗',title:'IKEA — ISRANUNKEL almofada ergonómica',url:'https://www.ikea.com/pt/pt/p/isranunkel-almofada-ergonomica-multi-posicoes-80537799/'}
     ]},
+  { cat:'quarto', name:'Tapete quarto 170x150', brand:'GULVIAL branco — IKEA', price:12.99, min:12.99, max:12.99,
+    links:[
+      {label:'🔗',title:'IKEA — GULVIAL tapete',url:'https://www.ikea.com/pt/pt/search/?q=gulvial'}
+    ]},
   { cat:'banho', name:'Toalhas de banho 70x140 (x4)', brand:'VÅGSJÖN x2 packs — IKEA', price:12, min:6, max:20,
     links:[
       {label:'🔗',title:'IKEA — VÅGSJÖN toalha',url:'https://www.ikea.com/pt/pt/p/vagsjoen-toalha-de-banho-branco-80350985/'}
     ]},
-  { cat:'banho', name:'Tapete casa de banho (x2)', brand:'TOFTBO cinzento — IKEA', price:4.99, min:4.99, max:4.99,
+  { cat:'banho', name:'Tapete casa de banho (x2)', brand:'TOFTBO castanho — IKEA', price:12.99, min:12.99, max:12.99,
     links:[
       {label:'🔗',title:'IKEA — TOFTBO tapete banho',url:'https://www.ikea.com/pt/pt/p/toftbo-tapete-de-casa-de-banho-cinzento-mesclado-90422251/'}
     ]},
@@ -3505,7 +3510,7 @@ function buildItems() {
           <span class="item-name">${item.name}</span>
           <span class="item-brand">${item.brand}</span>
         </div>
-        <span class="badge-skip">excluído</span>
+        <span class="badge-skip"></span>
         <button class="btn-cart" id="cart_${id}" onclick="toggleMirror('${id}')" title="Adicionar à lista de compras">🛒</button>
         <span class="item-price ${item.min !== item.max ? 'range' : ''}" id="price_${id}">
           ${item.min === item.max ? '€' + item.min : '~€' + item.price}
@@ -3598,10 +3603,28 @@ function togglePaid(id, checked) {
   saveToSheet(id, checked, state[id].skipped);
   if (checked) {
     haptic.success();
+    // sincroniza boughtPending no mirror (aba ir às compras)
+    const mirror = loadMirror();
+    if (mirror[id]) {
+      mirror[id].boughtPending = true;
+      saveMirror(mirror);
+      const cartBtn = document.getElementById('cart_' + id);
+      if (cartBtn) cartBtn.classList.remove('mirrored');
+      renderCasaShopSection();
+      renderCasaApprovalA();
+    }
     const item = items.find(i => i._id === id);
     const itemName = item?.name;
     checkAllCasaPaid(itemName);
   } else {
+    // desmarca: sincroniza boughtPending = false no mirror
+    const mirror = loadMirror();
+    if (mirror[id]) {
+      mirror[id].boughtPending = false;
+      saveMirror(mirror);
+      renderCasaShopSection();
+      renderCasaApprovalA();
+    }
     haptic.medium();
   }
 }
@@ -4354,6 +4377,13 @@ function toggleMirror(id) {
     saveMirror(mirror);
     if (btn) btn.classList.remove('mirrored');
   } else {
+    // se está em bypass, tira o bypass primeiro
+    if (state[id] && state[id].skipped) {
+      state[id].skipped = false;
+      const row = document.getElementById('item_' + id);
+      if (row) row.classList.remove('skipped-item');
+      saveToSheet(id, state[id].paid, false);
+    }
     // adicionar espelho
     mirror[id] = { name: item.name, brand: item.brand, boughtPending: false };
     saveMirror(mirror);
@@ -4376,6 +4406,16 @@ function toggleCasaBought(id, checked) {
   if (!mirror[id]) return;
   mirror[id].boughtPending = checked;
   saveMirror(mirror);
+  // sincroniza com a lista da casa
+  const chk = document.getElementById('chk_' + id);
+  if (chk && chk.checked !== checked) {
+    chk.checked = checked;
+    state[id].paid = checked;
+    const row = document.getElementById('item_' + id);
+    if (row) row.classList.toggle('paid-item', checked);
+    recalc();
+    saveToSheet(id, checked, state[id] ? state[id].skipped : false);
+  }
   renderCasaShopSection();
   renderCasaApprovalA();
 }
@@ -4400,7 +4440,8 @@ function confirmCasaItem(id) {
 
 function renderCasaShopSection() {
   const mirror = loadMirror();
-  const ids = Object.keys(mirror);
+  // filtra itens já marcados como pagos na lista da casa
+  const ids = Object.keys(mirror).filter(id => !state[id] || !state[id].paid);
   const sec = document.getElementById('casaShopSection');
   const body = document.getElementById('casaShopBody');
   const countEl = document.getElementById('casaShopCount');
@@ -4409,9 +4450,7 @@ function renderCasaShopSection() {
   if (ids.length === 0) { sec.style.display = 'none'; return; }
   sec.style.display = '';
 
-  const pending = ids.filter(id => !mirror[id].boughtPending).length;
-  if (countEl) countEl.textContent = `${ids.length - pending + pending === ids.length ? ids.length : (ids.length - pending)} de ${ids.length}`;
-  countEl.textContent = `${ids.length} item${ids.length !== 1 ? 's' : ''}`;
+  if (countEl) countEl.textContent = `${ids.length} item${ids.length !== 1 ? 's' : ''}`;
 
   body.innerHTML = ids.map(id => {
     const m = mirror[id];
@@ -5690,7 +5729,7 @@ buildItems();
   <div style="background:var(--bg);width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:24px 20px 36px;max-height:90vh;overflow-y:auto;animation:modalSlideUp 0.3s cubic-bezier(0.22,1,0.36,1);">
 
     <div style="font-family:'Lora',serif;font-size:1.1rem;font-weight:600;color:var(--accent);margin-bottom:4px;">📸 Importar Talão</div>
-    <div style="font-size:0.75rem;color:var(--text3);margin-bottom:20px;">Tira foto ao recibo e eu marco automaticamente o que foi pago</div>
+    <div style="font-size:0.75rem;color:var(--text3);margin-bottom:20px;">Tira foto ao recibo · OCR local, sem internet nem API</div>
 
     <!-- Upload zone -->
     <div id="receiptDropzone" onclick="document.getElementById('receiptFileInput').click()" style="border:2px dashed var(--border);border-radius:16px;padding:28px 20px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--surface2);margin-bottom:16px;" onmouseover="this.style.borderColor='var(--accent)';this.style.background='rgba(168,114,40,0.05)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--surface2)'">
@@ -5775,64 +5814,148 @@ function handleReceiptFile(input) {
 
 let _receiptMime = 'image/jpeg';
 
+// ── Fuzzy match helpers ────────────────────────────────────────────
+function normalizeStr(s) {
+  return s.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // remove acentos
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+// Bigram similarity (Dice coefficient) — funciona bem para nomes de produtos
+function bigramSimilarity(a, b) {
+  const bigrams = s => {
+    const bg = new Set();
+    for (let i = 0; i < s.length - 1; i++) bg.add(s.slice(i, i+2));
+    return bg;
+  };
+  const setA = bigrams(a), setB = bigrams(b);
+  if (setA.size === 0 || setB.size === 0) return 0;
+  let inter = 0;
+  setA.forEach(bg => { if (setB.has(bg)) inter++; });
+  return (2 * inter) / (setA.size + setB.size);
+}
+
+// Verifica se todas as palavras do item aparecem no texto do talão
+function wordSubsetMatch(itemName, receiptText) {
+  const words = normalizeStr(itemName).split(' ').filter(w => w.length > 2);
+  if (words.length === 0) return 0;
+  const matched = words.filter(w => receiptText.includes(w));
+  return matched.length / words.length;
+}
+
+// Parser de linhas do talão → extrai nome + preço
+function parseReceiptLines(text) {
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 3);
+  const produtos = [];
+  const priceRe = /(\d+[.,]\d{2})\s*€?$/;
+
+  lines.forEach(line => {
+    const priceMatch = line.match(priceRe);
+    if (priceMatch) {
+      const preco = parseFloat(priceMatch[1].replace(',', '.'));
+      const nome = line.replace(priceRe, '').replace(/^\d+\s+/, '').trim();
+      if (nome.length > 2 && preco > 0 && preco < 5000) {
+        produtos.push({ nome, preco });
+      }
+    }
+  });
+  return produtos;
+}
+
 async function analyzeReceipt() {
   if (!_receiptBase64) return;
 
   const btn = document.getElementById('receiptAnalyzeBtn');
-  btn.textContent = '⏳ A analisar...';
+  btn.textContent = '⏳ A ler talão...';
   btn.disabled = true;
 
   const statusEl = document.getElementById('receiptStatus');
   statusEl.style.display = 'block';
-  statusEl.innerHTML = `<div style="padding:12px 14px;background:rgba(168,114,40,0.08);border-radius:12px;font-size:0.8rem;color:var(--text2);display:flex;align-items:center;gap:8px;"><span style="font-size:1.1rem;">🔍</span> A extrair produtos do talão com IA...</div>`;
-
-  // Montar lista de todos os items da casa para o contexto
-  const itemList = items.map(it => `- "${it.name}" (${it.cat})`).join('\n');
-
-  const prompt = `Analisa esta imagem de um talão/recibo de compras.
-
-Extrai TODOS os produtos comprados com os seus preços. Depois, cruza com esta lista de itens de casa:
-
-${itemList}
-
-Responde APENAS com JSON válido neste formato exato, sem markdown nem texto extra:
-{
-  "produtos_talao": [
-    {"nome": "nome do produto no talão", "preco": 9.99}
-  ],
-  "matches": [
-    {"item_id_nome": "nome exato do item da lista acima", "preco_pago": 9.99, "confianca": "alta|media|baixa"}
-  ],
-  "total_talao": 99.99
-}
-
-Para os matches: só inclui itens onde tens certeza ou alta confiança que é o mesmo produto. Compara por similaridade de nome/categoria.`;
 
   try {
-    const result = await finApiCall('receiptScan', {
-      imageBase64: _receiptBase64,
-      imageMime: _receiptMime,
-      prompt: prompt
+    // Verificar se Tesseract carregou
+    if (typeof Tesseract === 'undefined') {
+      throw new Error('Tesseract.js ainda a carregar. Aguarda 5 segundos e tenta novamente.');
+    }
+
+    // Reconstruir data URL para o Tesseract
+    const dataUrl = `data:${_receiptMime};base64,${_receiptBase64}`;
+
+    // OCR com progresso visual
+    const { data } = await Tesseract.recognize(dataUrl, 'por+eng', {
+      logger: m => {
+        if (m.status === 'recognizing text') {
+          const pct = Math.round((m.progress || 0) * 100);
+          statusEl.innerHTML = `<div style="padding:12px 14px;background:rgba(168,114,40,0.08);border-radius:12px;font-size:0.8rem;color:var(--text2);">
+            🔍 A ler o talão... ${pct}%
+            <div style="margin-top:6px;height:4px;background:var(--border);border-radius:4px;overflow:hidden;">
+              <div style="width:${pct}%;height:100%;background:var(--accent);border-radius:4px;transition:width 0.3s;"></div>
+            </div>
+          </div>`;
+        } else if (m.status === 'loading language traineddata') {
+          statusEl.innerHTML = `<div style="padding:12px 14px;background:rgba(168,114,40,0.08);border-radius:12px;font-size:0.8rem;color:var(--text2);">📦 A carregar modelo OCR... (só na 1ª vez)</div>`;
+        }
+      }
     });
 
-    if (!result) throw new Error('Apps Script não respondeu. Verifica a ligação.');
+    const rawText = data.text || '';
+    if (!rawText.trim()) throw new Error('Não consegui ler texto na imagem. Tenta com foto mais nítida e bem iluminada.');
 
-    // result pode vir como string JSON ou objeto direto
-    let parsed = result;
-    if (typeof result === 'string') {
-      try {
-        parsed = JSON.parse(result.replace(/```json|```/g, '').trim());
-      } catch(e) {
-        throw new Error('Resposta inválida da IA. Tenta com outra foto.');
+    const receiptTextNorm = normalizeStr(rawText);
+
+    // Extrair produtos com preços do talão
+    const produtos_talao = parseReceiptLines(rawText);
+
+    // Calcular total
+    const total_talao = produtos_talao.reduce((s, p) => s + p.preco, 0) || null;
+
+    // Match fuzzy com os items da lista
+    const THRESHOLD = 0.35;
+    const matches = [];
+
+    items.forEach(item => {
+      const itemNorm = normalizeStr(item.name);
+
+      // Score combinado: bigram + subset de palavras
+      const bigramScore = bigramSimilarity(itemNorm, receiptTextNorm.slice(0, 2000));
+
+      // Verifica nas linhas do talão individualmente
+      let bestLineScore = 0;
+      produtos_talao.forEach(p => {
+        const lineNorm = normalizeStr(p.nome);
+        const s = Math.max(
+          bigramSimilarity(itemNorm, lineNorm),
+          wordSubsetMatch(item.name, lineNorm),
+          wordSubsetMatch(item.name, receiptTextNorm)
+        );
+        if (s > bestLineScore) bestLineScore = s;
+      });
+
+      const finalScore = Math.max(bigramScore * 0.5, bestLineScore);
+
+      if (finalScore >= THRESHOLD) {
+        // Encontrar preço mais provável
+        let preco_pago = null;
+        let bestP = null;
+        produtos_talao.forEach(p => {
+          const s = Math.max(
+            bigramSimilarity(normalizeStr(item.name), normalizeStr(p.nome)),
+            wordSubsetMatch(item.name, normalizeStr(p.nome))
+          );
+          if (!bestP || s > bestP.score) bestP = { ...p, score: s };
+        });
+        if (bestP && bestP.score >= THRESHOLD) preco_pago = bestP.preco;
+
+        const confianca = finalScore >= 0.65 ? 'alta' : finalScore >= 0.45 ? 'media' : 'baixa';
+        matches.push({ item_id_nome: item.name, preco_pago, confianca });
       }
-    }
-    // Se o Apps Script encapsulou em {result: ...}
-    if (parsed && parsed.result) parsed = parsed.result;
+    });
 
-    renderReceiptResults(parsed);
+    renderReceiptResults({ produtos_talao, matches, total_talao });
 
   } catch(err) {
-    statusEl.innerHTML = `<div style="padding:12px 14px;background:rgba(184,50,40,0.08);border-radius:12px;font-size:0.8rem;color:var(--danger);">❌ Erro: ${err.message}</div>`;
+    statusEl.innerHTML = `<div style="padding:12px 14px;background:rgba(184,50,40,0.08);border-radius:12px;font-size:0.8rem;color:var(--danger);">❌ ${err.message}</div>`;
   } finally {
     btn.textContent = 'Analisar talão';
     btn.disabled = false;
